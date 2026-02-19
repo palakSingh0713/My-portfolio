@@ -448,6 +448,10 @@ section {
     animation: progressAnimation 1.5s ease;
 }
 
+.skill-progress.ai-bar {
+    background: linear-gradient(135deg, #f7971e, #ff0084);
+}
+
 @keyframes progressAnimation {
     from {
         width: 0;
@@ -472,28 +476,44 @@ section {
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
 }
 
 .tool-item {
-    padding: 1rem;
-    background: var(--light-color);
-    border-radius: 10px;
+    padding: 1.2rem 0.8rem;
+    border-radius: 12px;
     text-align: center;
     transition: all 0.3s;
-}
-
-.tool-item:hover {
-    background: var(--gradient);
-    color: var(--white);
-    transform: scale(1.05);
+    cursor: default;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .tool-item i {
-    font-size: 2rem;
+    font-size: 1.8rem;
     display: block;
-    margin-bottom: 0.5rem;
+}
+
+.tool-item span {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Individual tool colours */
+.tool-word   { background: linear-gradient(135deg, #2E75B6, #1a4f7a); }
+.tool-excel  { background: linear-gradient(135deg, #21A366, #145a38); }
+.tool-ppt    { background: linear-gradient(135deg, #ED7D31, #a85520); }
+.tool-email  { background: linear-gradient(135deg, #FF6B9D, #c23d6e); }
+.tool-vscode { background: linear-gradient(135deg, #007ACC, #004d80); }
+.tool-github { background: linear-gradient(135deg, #24292e, #0d1117); }
+
+.tool-item:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
 }
 
 /* Education Section */
@@ -823,6 +843,6 @@ section {
     }
 
     .tools-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
